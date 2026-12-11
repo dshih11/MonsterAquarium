@@ -44,7 +44,7 @@ public class MonsterAquarium implements Runnable {
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
 	private Dinosaur dino;
-	private Lanternfish fish;
+	private Shark fish;
 
 
    // Main method definition
@@ -67,8 +67,8 @@ public class MonsterAquarium implements Runnable {
       //create (construct) the objects needed for the game and load up 
 		dinoPic = Toolkit.getDefaultToolkit().getImage("dinosaur.jpg"); //load the picture
 		dino = new Dinosaur(10,100);
-		fishPic = Toolkit.getDefaultToolkit().getImage("fish.jpg"); //load the picture
-		fish = new Lanternfish(70,100) ;
+		fishPic = Toolkit.getDefaultToolkit().getImage("shark.jpg"); //load the picture
+		fish = new Shark(70,100) ;
 
 
 	}// MonsterAquarium()
