@@ -40,11 +40,16 @@ public class MonsterAquarium implements Runnable {
 	public BufferStrategy bufferStrategy;
 	public Image dinoPic;
 	public Image fishPic;
+	public Image manPic;
+	public Image monkeyPic;
+	public Image backgroundPic;
 
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
 	private Dinosaur dino;
 	private Shark fish;
+	private Cowboy man;
+	private Gorilla monkey;
 
 
    // Main method definition
@@ -68,8 +73,12 @@ public class MonsterAquarium implements Runnable {
 		dinoPic = Toolkit.getDefaultToolkit().getImage("dinosaur.jpg"); //load the picture
 		dino = new Dinosaur(10,100);
 		fishPic = Toolkit.getDefaultToolkit().getImage("shark.jpg"); //load the picture
-		fish = new Shark(70,100) ;
-
+		fish = new Shark(70,100);
+		manPic = Toolkit.getDefaultToolkit().getImage("cowboy.jpg");//load the picture
+		man = new Cowboy (70,100);
+		monkeyPic = Toolkit.getDefaultToolkit().getImage("gorilla.jpg");//load the picture
+		monkey = new Gorilla (70,100);
+		backgroundPic = Toolkit.getDefaultToolkit().getImage("jungle.jpg");//load the picture
 
 	}// MonsterAquarium()
 
@@ -98,7 +107,8 @@ public class MonsterAquarium implements Runnable {
       //calls the move( ) code in the objects
 		dino.move();
 		fish.move();
-
+		man.move();
+		monkey.move();
 	}
 	
    //Pauses or sleeps the computer for the amount specified in milliseconds
@@ -146,10 +156,13 @@ public class MonsterAquarium implements Runnable {
 	private void render() {
 		Graphics2D g = (Graphics2D) bufferStrategy.getDrawGraphics();
 		g.clearRect(0, 0, WIDTH, HEIGHT);
+		g.drawImage(backgroundPic, 0,0, WIDTH, HEIGHT, null);
 
       //draw the image of the astronaut
 		g.drawImage(dinoPic, dino.xpos, dino.ypos, dino.width, dino.height, null);
 		g.drawImage(fishPic, fish.xpos, fish.ypos, fish.width, fish.height, null);
+		g.drawImage(manPic, man.xpos, man.ypos, man.width, man.height, null);
+		g.drawImage(monkeyPic, monkey.xpos, monkey.ypos, monkey.width, monkey.height, null);
 
 		g.dispose();
 
