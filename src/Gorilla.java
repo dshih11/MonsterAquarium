@@ -1,3 +1,5 @@
+import java.awt.*;
+
 public class Gorilla {
     //VARIABLE DECLARATION SECTION
     //Here's where you state which variables you are going to use.
@@ -8,8 +10,9 @@ public class Gorilla {
     public int dy;                    //the speed of the hero in the y direction
     public int width;
     public int height;
-    public boolean isAlive;            //a boolean to denote if the hero is alive or dead.
-
+    public boolean isAlive;//a boolean to denote if the hero is alive or dead.
+    public Rectangle hitBox;
+    public boolean isCrashing;
 
     // METHOD DEFINITION SECTION
 
@@ -22,18 +25,37 @@ public class Gorilla {
     public Gorilla (int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
-        dx =4;
-        dy =4;
+        dx =((int)(Math.random() *11));
+        dy =((int)(Math.random() *12));
         width = 60;
         height = 60;
         isAlive = true;
+        hitBox = new Rectangle(xpos, ypos, width, height);
+        isCrashing = false;
 
     } // constructor
 
     //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
     public void move() {
+        wrap();
         xpos = xpos + dx;
         ypos = ypos + dy;
-
+        hitBox = new Rectangle(xpos, ypos, width, height);
+    }
+    public void wrap() {
+        System.out.println(ypos);
+        if(ypos > 700) {//bottom wall
+            ypos = 0;
+        }
+        //todo: make the asteroids wrap on all walls
+        if(xpos > 1000) {
+            xpos = 0;
+        }
+        if(ypos < 0) {//bottom wall
+            ypos = 700;
+        }
+        if(xpos < 0) {
+            xpos = 1000;
+        }
     }
 }

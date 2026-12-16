@@ -1,3 +1,5 @@
+import java.awt.*;
+
 /**
  * Created by chales on 11/6/2017.
  */
@@ -13,7 +15,8 @@ public class Dinosaur {
     public int width;
     public int height;
     public boolean isAlive;            //a boolean to denote if the hero is alive or dead.
-
+    public Rectangle hitBox;
+    public boolean isCrashing;
 
     // METHOD DEFINITION SECTION
 
@@ -26,19 +29,38 @@ public class Dinosaur {
     public Dinosaur (int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
-        dx =3;
-        dy =1;
+        dx = ((int)(Math.random() *14));
+        dy =((int)(Math.random() *15));
         width = 60;
         height = 60;
         isAlive = true;
+        hitBox = new Rectangle(xpos, ypos, width, height);
+        isCrashing = false;
  
     } // constructor
 
     //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
     public void move() {
+       bounce();
         xpos = xpos + dx;
         ypos = ypos + dy;
+        hitBox = new Rectangle(xpos, ypos, width, height);
  
+    }
+
+    public void bounce() {
+        if (xpos > 1000) {
+            dx = -dx;
+        }
+        if (xpos < 0) {
+            dx = -dx;
+        }
+        if (ypos > 700) {
+            dy = -dy;
+        }
+        if (ypos < 0){
+            dy = -dy;
+        }
     }
 }
 

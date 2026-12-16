@@ -70,13 +70,11 @@ public class MonsterAquarium implements Runnable {
        
       //variable and objects
       //create (construct) the objects needed for the game and load up 
-		dinoPic = Toolkit.getDefaultToolkit().getImage("dinosaur.jpg"); //load the picture
+		dinoPic = Toolkit.getDefaultToolkit().getImage("dinosaur.png"); //load the picture
 		dino = new Dinosaur(10,100);
-		fishPic = Toolkit.getDefaultToolkit().getImage("shark.jpg"); //load the picture
-		fish = new Shark(70,100);
-		manPic = Toolkit.getDefaultToolkit().getImage("cowboy.jpg");//load the picture
+		manPic = Toolkit.getDefaultToolkit().getImage("cowboy.png");//load the picture
 		man = new Cowboy (70,100);
-		monkeyPic = Toolkit.getDefaultToolkit().getImage("gorilla.jpg");//load the picture
+		monkeyPic = Toolkit.getDefaultToolkit().getImage("gorilla.png");//load the picture
 		monkey = new Gorilla (70,100);
 		backgroundPic = Toolkit.getDefaultToolkit().getImage("jungle.jpg");//load the picture
 
@@ -105,8 +103,8 @@ public class MonsterAquarium implements Runnable {
 	public void moveThings()
 	{
       //calls the move( ) code in the objects
+		crashing();
 		dino.move();
-		fish.move();
 		man.move();
 		monkey.move();
 	}
@@ -160,12 +158,31 @@ public class MonsterAquarium implements Runnable {
 
       //draw the image of the astronaut
 		g.drawImage(dinoPic, dino.xpos, dino.ypos, dino.width, dino.height, null);
-		g.drawImage(fishPic, fish.xpos, fish.ypos, fish.width, fish.height, null);
 		g.drawImage(manPic, man.xpos, man.ypos, man.width, man.height, null);
 		g.drawImage(monkeyPic, monkey.xpos, monkey.ypos, monkey.width, monkey.height, null);
 
 		g.dispose();
 
 		bufferStrategy.show();
+	}
+	public void crashing (){
+		if(dino.hitBox.intersects(man.hitBox) && dino.isCrashing == false){//when they are intersecting
+			System.out.println("crash");
+			dino.dx = -dino.dx;
+			man.dx = -man.dx;
+			dino.height = 4+dino.height;
+			dino.width = 4+dino.width;
+			man.height = 4+man.height;
+			man.width = 4+man.width;
+
+
+			dino.isCrashing = true;
+		}
+
+		if(!dino.hitBox.intersects(man.hitBox)){//when they are not intersecting
+			dino.isCrashing = false;
+		}
+		if(monkey.hitBox.intersects(man.hitBox) && monkey.isCrashing == false);//finish this if statement to make gorilla and cowboy crash
+
 	}
 }
